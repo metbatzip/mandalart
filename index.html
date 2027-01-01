@@ -124,6 +124,7 @@ body:not([data-tab=txt]) .vw button{padding:0 11px;font-size:14px}
 .pane h3{font-size:18px;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .fld{font-size:15px}.cus p{margin-top:10px}.more summary{display:flex;align-items:center;gap:10px;min-height:44px;margin:-8px 0;font-size:18px;font-weight:700;letter-spacing:-.025em;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary span{color:var(--sub);font-size:14px;font-weight:500}.more summary::after{content:"";width:9px;height:9px;margin:-4px 4px 0 auto;border:solid var(--sub);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .15s}.more[open] summary::after{rotate:225deg;margin-top:4px}.in2{padding-top:18px}
+.sug{margin-top:20px}.pane .sug h3{margin-bottom:4px;font-size:16px}.sct,.kws{display:flex;flex-wrap:wrap}.sct{gap:0 18px;margin-bottom:6px}.sct button{min-height:44px;padding:0;border:0;background:none;color:light-dark(#6b7684,#9e9ea8);font-size:15px;font-weight:600;white-space:nowrap}.sct button[aria-pressed=true]{color:var(--ink);font-weight:700}.kws{gap:8px}.kws button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--well);font-size:15px;font-weight:500;white-space:nowrap}.kws button[aria-pressed=true]{background:var(--soft);color:var(--softT);font-weight:700}
 .svl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:12px 0;font-size:15px;line-height:1.5}.svl dt{font-weight:700}.svl dd{margin:0;color:var(--sub)}.cus p.no{color:light-dark(#d22030,#ff8a93);font-weight:600}
 .fld{display:grid;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.025em}
 .fld input,.fld select,.in{min-height:50px;width:100%;padding:10px 14px;border:0;border-radius:12px;background:var(--well);font:500 16px/1.4 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em}
@@ -185,6 +186,12 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 .edit #ed{display:flex;flex-direction:column;position:fixed;z-index:60;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);border-radius:0;background:var(--bg);padding:6px 12px 10px}
 .edit.kb .map,.edit.kb .edg{display:none}
 .edit .map{margin:8px 0 10px}
+.edit.mid .map{display:none}
+.edit .sug{flex:none;margin-top:10px}.edit .sct,.edit .kws{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}.edit .sct::-webkit-scrollbar,.edit .kws::-webkit-scrollbar{display:none}
+.edit .kws{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:repeat(2,auto);justify-content:start;padding-bottom:6px}
+.edit.kb .sug h3,.edit.kb .sct{display:none}.edit.kb .sug{margin-top:6px}.edit.kb .kws{grid-template-rows:auto;padding-bottom:0}
+.edit .sct button,.edit .kws button{flex:none;min-width:max-content}
+.edit .edh h2{font-size:17px}
 .edit .g3{flex:1;min-height:0;grid-auto-rows:auto;grid-template-rows:repeat(3,minmax(0,1fr));max-height:600px;margin-top:6px}
 .edit #edx{display:block}
 .edit .g3{transition:grid-template .18s}
@@ -213,6 +220,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
       <div class="map" id="map"></div>
       <div class="g3" id="g3"></div>
       <p class="note" id="edm"></p>
+      <div class="sug" id="sug"><h3>추천 세부 목표</h3><div class="sct" id="sct" role="group" aria-label="추천 주제"></div><div class="kws" id="kws" role="group" aria-label="추천 세부 목표"></div></div>
     </div>
     <label class="fld">제목<input id="title" data-p="title" maxlength="40" placeholder="예: 2027 나의 만다라트" autocomplete="off"></label>
     <label class="fld">아래 문구<input id="foot" data-p="foot" maxlength="60" placeholder="예: 작은 실천을 매일" autocomplete="off"></label>
@@ -422,7 +430,7 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
   </ul></section>
 <section id="h-order" role="tabpanel" aria-labelledby="hb-order"><ol>
     <li><svg viewBox="0 0 99 99" data-m="1" aria-hidden="true"></svg><h3>정가운데에 큰 목표 하나</h3><p>올해 꼭 이루고 싶은 것을 하나만 적어요. 예: 건강해지기</p></li>
-    <li><svg viewBox="0 0 99 99" data-m="2" aria-hidden="true"></svg><h3>둘레 8칸에 세부 목표</h3><p>큰 목표를 이루려면 필요한 것을 8가지로 나눠요. 예: 운동, 식습관, 잠. 바깥 영역의 가운데 칸에도 저절로 들어가요.</p></li>
+    <li><svg viewBox="0 0 99 99" data-m="2" aria-hidden="true"></svg><h3>둘레 8칸에 세부 목표</h3><p>큰 목표를 이루려면 필요한 것을 8가지로 나눠요. 예: 운동, 식습관, 잠. 막막하면 추천에서 골라도 돼요. 바깥 영역의 가운데 칸에도 저절로 들어가요.</p></li>
     <li><svg viewBox="0 0 99 99" data-m="3" aria-hidden="true"></svg><h3>바깥 영역에 할 일</h3><p>세부 목표마다 실제로 할 일을 적어요. ‘운동하기’보다 ‘저녁 먹고 20분 걷기’처럼 바로 할 수 있게 써 보세요. 빈칸이 남아도 저장할 수 있어요.</p></li>
   </ol></section>
 <section id="h-wall" role="tabpanel" aria-labelledby="hb-wall"><ul>
@@ -435,7 +443,7 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 <div class="exf"><div class="row" id="hwr"><button class="btn" id="hwe">예시 보기</button><button class="btn on" id="hwg">바로 쓰기</button></div></div></dialog>
 <dialog id="exd" aria-labelledby="ext"><div class="exh"><div class="hd" style="margin:0 0 8px"><h2 id="ext" style="font-size:21px">예시 보기</h2><button class="ic" id="exx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="seg" id="exg"></div></div>
 <div class="exv" id="exv"><div class="exp"><canvas id="exc" width="640" height="1390" role="img" aria-label="폰 화면에 얹은 예시 만다라트"></canvas><div class="clk"><span class="d">1월 1일 금요일</span><span class="t">9:00</span><i></i><i></i><u></u></div></div><div class="exz"><div class="zb" id="zb" tabindex="0" role="group" aria-label="예시 표. 누르면 확대돼요."><canvas id="exb" width="1100" height="1100" role="img" aria-label="크게 본 예시 만다라트"></canvas></div><div class="zc"><button id="zo" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="zp">100%</output><button id="zi" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div></div>
-<div class="exf"><p class="note">보기만 하면 지금 쓰던 내용은 바뀌지 않아요.</p><div class="row"><button class="btn" id="exn">닫기</button><button class="btn on" id="exy">이 예시로 시작하기</button></div></div></dialog>
+<div class="exf"><p class="note">보기만 하면 지금 쓰던 내용은 바뀌지 않아요.</p><div class="row"><button class="btn" id="exs8">세부 목표만 가져오기</button><button class="btn on" id="exy">이 예시로 시작하기</button></div></div></dialog>
 <dialog id="slo" aria-labelledby="slt"><div><div class="hd" style="margin:0"><h2 id="slt" style="font-size:21px">임시저장 목록</h2><button class="ic" id="slx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p class="note" id="sln"></p><button class="btn on" id="slk" style="margin-top:12px">지금 모습 임시저장</button><ul id="sls"></ul></div></dialog>
 <div id="pk" role="dialog" aria-labelledby="pkt" hidden><div class="hd"><b id="pkt"></b><button class="ic" id="pkx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="hx"><span id="pks0"></span><input class="in" id="pkh" aria-label="색 코드" maxlength="7" placeholder="#FF8FA5" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
@@ -779,8 +787,8 @@ const cnt=b=>b===4?S.subs.filter(t=>t.trim()).length+(S.core.trim()?1:0):S.acts[
 const grow=t=>{t.style.height='0';t.style.height=Math.min(t.scrollHeight,t.parentNode.clientHeight-8||999)+'px'};
 function editor(){const g=$('g3');g.innerHTML=Array.from({length:9},(_,i)=>`<label class="${i===4||cur===4?'k':''}"><textarea id="c${i}" data-i="${i}" rows="1" maxlength="60" enterkeyhint="next" autocomplete="off"></textarea></label>`).join('');
  $$('textarea',g).forEach((t,i)=>{t.value=get(cur,i);t.placeholder=cur===4?(i===4?'올해의 큰 목표':'세부 목표 '+(k8(i)+1)):i===4?'세부 목표':'할 일 '+(k8(i)+1);t.setAttribute('aria-label',(cur===4?'가운데 영역 ':POS[cur]+' 영역 ')+t.placeholder)});paintEd();$$('textarea',g).forEach(grow)}
-function paintEd(){const n=S.subs[k8(cur)]?.trim();$('edg').textContent=cur===4?'정가운데에는 올해 꼭 이루고 싶은 큰 목표를, 둘레 8칸에는 그 목표에 필요한 것을 적어 주세요. ‘건강해지기’라면 운동, 식습관, 잠이에요.':n?`‘${n}’에서 실제로 할 일을 둘레 8칸에 적어 주세요. 예: 저녁 먹고 20분 걷기`:'가운데 칸에는 세부 목표를, 둘레 8칸에는 실제로 할 일을 적어 주세요. ‘운동’이라면 ‘저녁 먹고 20분 걷기’예요.';
- $('edt').textContent=cur===4?'가운데: 큰 목표와 세부 목표':`${POS[cur]}: ${n||'세부 목표 '+(k8(cur)+1)}`;
+function paintEd(){sugUI();const n=S.subs[k8(cur)]?.trim();$('edg').textContent=cur===4?'정가운데에는 올해 꼭 이루고 싶은 큰 목표를, 둘레 8칸에는 그 목표에 필요한 것을 적어 주세요. ‘건강해지기’라면 운동, 식습관, 잠이에요.':n?`‘${n}’에서 실제로 할 일을 둘레 8칸에 적어 주세요. 예: 저녁 먹고 20분 걷기`:'가운데 칸에는 세부 목표를, 둘레 8칸에는 실제로 할 일을 적어 주세요. ‘운동’이라면 ‘저녁 먹고 20분 걷기’예요.';
+ $('edt').textContent=cur===4?'큰 목표와 세부 목표':`${POS[cur]}: ${n||'세부 목표 '+(k8(cur)+1)}`;
  $$('#g3 label').forEach((l,i)=>{const core=cur===4&&i===4,sub=!core&&(cur===4||i===4),k=k8(cur===4?i:cur),c=core?S.cCore:sub?subC(S,k):mix(S.bg,actC(S,k),S.alpha/100);l.style.background=c;l.style.color=S.auto?pick(c,S):sub||core?S.tGoal:S.tAct});
  $('map').innerHTML=Array.from({length:9},(_,b)=>{const c=b===4?S.cCore:subC(S,k8(b));return `<button data-b="${b}" aria-pressed="${b===cur}" style="background:${c};color:${pick(c,S)}"><b></b><small>${cnt(b)}/${b===4?9:8}</small></button>`}).join('');
  $$('#map b').forEach((e,b)=>e.textContent=(b===4?S.core:S.subs[k8(b)]).trim()||(b===4?'큰 목표':'세부 '+(k8(b)+1)));warn()}
@@ -792,6 +800,32 @@ g3.addEventListener('focusin',e=>{foc=+e.target.dataset.i;edge='';if(!mob.matche
 for(const i of ['title','foot']){$(i).addEventListener('focus',()=>{edge=i;redraw()});$(i).addEventListener('blur',()=>{edge='';redraw()})}
 g3.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;e.preventDefault();const n=ORD.indexOf(+e.target.dataset.i)+1;if(n<9)$('c'+ORD[n]).focus();else{openB(ORD[(ORD.indexOf(cur)+1)%9]);$('c'+(cur===4||!get(cur,4)?4:0)).focus()}});
 function openB(b){cur=b;foc=-1;editor();redraw()}
+/* 추천 세부 목표: [주제, 큰 목표에 이런 말이 있으면 먼저 보여 줄 낱말, 추천 말] */
+const SG=[
+ ['전체',null,'건강 공부 돈_관리 일 관계 마음 취미 집_정리 독서 여행 시간_관리 좋은_습관'],
+ ['건강',/건강|운동|체력|다이어트|근육|러닝|마라톤|헬스|몸/,'운동 식습관 잠 스트레칭 체력 바른_자세 건강검진 스트레스_관리 산책 금주 금연 쉬는_시간'],
+ ['공부',/공부|시험|합격|자격증|수능|성적|토익|영어|학점|입시|고시/,'계획 이론 기출문제 오답_정리 암기 복습 집중력 스터디 공부_환경 체력 시간_관리 마음가짐'],
+ ['일',/이직|취업|승진|커리어|회사|직장|업무|창업|사업|매출|포트폴리오/,'업무_능력 이직_준비 포트폴리오 자격증 외국어 인맥 기록 발표 일정_관리 피드백 사이드_프로젝트 일과_쉼'],
+ ['돈',/돈|저축|재테크|투자|빚|대출|억|만_?원|내_?집|부수입/,'저축 가계부 지출_줄이기 비상금 투자_공부 부수입 구독_정리 보험_점검 대출_갚기 소비_습관 연말정산 목돈_목표'],
+ ['관계',/관계|가족|친구|연애|결혼|사랑|육아|아이/,'가족 친구 연인 동료 먼저_연락 경청 감사_표현 약속_지키기 기념일 새로운_만남 거절하기 혼자만의_시간'],
+ ['생활',/습관|루틴|정리|일상|미라클|아침|생활/,'정리정돈 청소 요리 일찍_일어나기 휴대폰_줄이기 아침_루틴 저녁_루틴 장보기 집_꾸미기 반려생활 휴식 일기'],
+ ['블로그',/블로그|유튜브|인스타|SNS|방문자|구독자|팔로워|콘텐츠|채널/i,'글감 글쓰기 검색_노출 사진 꾸준함 소통 디자인 수익 영상 나만의_색 협업 성과_분석'],
+ ['취미',/취미|여행|독서|책|그림|악기|기타|사진/,'독서 여행 사진 악기 그림 영화 요리 글쓰기 전시 캠핑 뜨개질 모임']
+].map(([n,q,w])=>[n,q,w.split(' ').map(t=>t.replace(/_/g,' '))]);
+let sgi=-1,sgBy=false;
+function sugUI(){$('sug').hidden=cur!==4;document.body.classList.toggle('mid',cur===4);if(cur!==4)return;
+ const g=sgBy?sgi:Math.max(0,SG.findIndex(x=>x[1]?.test(S.core)));
+ if(g!==sgi||!$('kws').children.length){sgi=g;$('sct').innerHTML=SG.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===g}">${x[0]}</button>`).join('');$('kws').innerHTML=SG[g][2].map(t=>`<button type="button">${t}</button>`).join('');$('kws').scrollLeft=0}
+ const have=S.subs.map(t=>t.trim());for(const b of $('kws').children)b.setAttribute('aria-pressed',have.includes(b.textContent))}
+/* 눌러도 쓰던 칸의 커서와 휴대폰 키보드가 그대로 있게 한다 */
+$('sug').addEventListener('mousedown',e=>e.preventDefault());
+$('sct').onclick=e=>{const b=e.target.closest('button');if(!b)return;sgBy=true;sgi=-2;const i=+b.dataset.i;sgi=i;$('kws').textContent='';sugUI()};
+$('kws').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent,a=document.activeElement,f=a?.closest?.('#g3')&&a.dataset.i!=='4'?k8(+a.dataset.i):-1,had=S.subs.findIndex(t=>t.trim()===w);
+ const put=(k,v)=>{S.subs[k]=v;const t=$('c'+i9(k));t.value=v;grow(t);foc=i9(k)};
+ if(had>=0)put(had,'');
+ else{const emp=S.subs.findIndex(t=>!t.trim()),k=f>=0&&!S.subs[f].trim()?f:emp>=0?emp:f;if(k<0)return toast('8칸을 다 채웠어요. 바꾸려면 칸을 누른 뒤 골라 주세요.');put(k,w);
+  if(f>=0){const n=S.subs.findIndex(t=>!t.trim());if(n>=0)$('c'+i9(n)).focus({preventScroll:true});else a.blur()}}
+ if(!mob.matches)look(true);paintEd();changed(true);fontsSoon()};
 $('map').onclick=e=>{const b=e.target.closest('button');if(b)hop(+b.dataset.b)};const hop=b=>{openB(b);if(!mob.matches)look(true)};
 $('prev').onclick=()=>hop(ORD[(ORD.indexOf(cur)+8)%9]);$('next').onclick=()=>hop(ORD[(ORD.indexOf(cur)+1)%9]);
 const vv=window.visualViewport,vfit=()=>{const r=document.documentElement.style;r.setProperty('--vh',(vv?vv.height:innerHeight)+'px');r.setProperty('--vt',(vv?vv.offsetTop:0)+'px');document.body.classList.toggle('kb',!!vv&&vv.height<Math.max(innerHeight,document.documentElement.clientHeight)*.82||innerHeight<620);if(document.body.classList.contains('edit'))$$('#g3 textarea').forEach(grow)};
@@ -806,7 +840,7 @@ $('ov').addEventListener('click',e=>{if(!(tab in zv))return;const r=$('ov').getB
  if(tab==='txt'){if(mob.matches){zv.txt=true;viewUI();sheetOpen(b)}else{openB(b);$('c'+i).focus({preventScroll:true})}return}
  foc=zv[tab]&&cur===b&&foc===i?-1:i;cur=b;look(true)});
 function steps(){const a=S.subs.filter(t=>t.trim()).length,n=S.acts.flat().filter(t=>t.trim()).length;
- const [q,d]=!S.core.trim()?['올해 꼭 이루고 싶은 목표가 뭐예요?','정가운데 칸을 눌러 큰 목표를 적어 주세요. 예: 건강해지기']:a<8?['그 목표를 이루려면 뭐가 필요할까요?',`둘레 8칸에 적어 주세요. 예: 운동, 식습관, 잠 (${a}/8)`]:n<64?['이제 할 일을 적어 볼까요?',`바깥 영역마다 실제로 할 일을 적어 주세요. 예: 저녁 먹고 20분 걷기 (${n}/64)`]:['81칸을 모두 채웠어요','꾸미기에서 색과 폰트를 골라 보세요.'];$('step').textContent=q;$('step2').textContent=d;
+ const [q,d]=!S.core.trim()?['올해 꼭 이루고 싶은 목표가 뭐예요?','정가운데 칸을 눌러 큰 목표를 적어 주세요. 예: 건강해지기']:a<8?['그 목표를 이루려면 뭐가 필요할까요?',`둘레 8칸에 적어 주세요. 막막하면 추천에서 골라도 돼요. (${a}/8)`]:n<64?['이제 할 일을 적어 볼까요?',`바깥 영역마다 실제로 할 일을 적어 주세요. 예: 저녁 먹고 20분 걷기 (${n}/64)`]:['81칸을 모두 채웠어요','꾸미기에서 색과 폰트를 골라 보세요.'];$('step').textContent=q;$('step2').textContent=d;
  $('ex0').hidden=filled();$('hint').classList.toggle('done',filled())}
 let exi=0,zz=1,exgo=()=>{},zt;
 /* 예시 표 확대·축소: 버튼, 누르기, 두 손가락, Ctrl+휠 */
@@ -831,8 +865,11 @@ function openEx(i){exi=i;const [,t,c,q]=EX[i],T=ET[i],e={...DEF(),...themed(T),f
  exgo=go;if(!$('exd').open)$('exd').showModal();zoomTo(1);$('exd').scrollTop=0;
  go();ready(e).then(()=>{if(exi===i)go();redraw()})}
 $('exg').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;openEx(i);$('exg').children[i].focus()}};
-$('exx').onclick=$('exn').onclick=()=>$('exd').close();$('exd').addEventListener('click',e=>{if(e.target===$('exd'))$('exd').close()});
+$('exx').onclick=()=>$('exd').close();$('exd').addEventListener('click',e=>{if(e.target===$('exd'))$('exd').close()});
 $('exy').onclick=async()=>{if(await loadEx(exi))$('exd').close()};
+$('exs8').onclick=async()=>{if(await loadSubs(exi))$('exd').close()};
+/* 세부 목표 8개만 바꾼다. 제목, 큰 목표, 할 일, 꾸민 모습은 그대로 */
+async function loadSubs(i){const q=EX[i][3].map(x=>x[0]);if(S.subs.some((t,k)=>t.trim()&&t.trim()!==q[k])&&!await ask('세부 목표를 예시로 바꿀까요?','큰 목표와 할 일은 그대로 두고 세부 목표 8개만 바뀌어요. 지금 내용은 임시저장 목록에 남겨 둘게요.','바꾸기'))return;guard('세부 목표를 바꾸기 전');S.subs=q;cur=4;foc=-1;if(tab!=='txt')show('txt');if(!mob.matches)look(true);changed(true);all();scrollTo(0,0);toast('세부 목표 8개를 가져왔어요','되돌리기',()=>go(-1));return true}
 async function loadEx(i){if(filled()&&!await ask('지금 쓴 내용을 예시로 바꿀까요?','제목과 모든 칸이 예시 글로 바뀌어요. 지금 내용은 임시저장 목록에 남겨 둘게요.','예시로 바꾸기'))return;const [,t,c,r]=EX[i],dress=!filled()&&worn(TH[0]);guard('예시를 불러오기 전');if(dress){wear(ET[i]);S.demo=true}S.title=t;S.core=c;S.subs=r.map(x=>x[0]);S.acts=r.map(x=>x.slice(1));foc=-1;changed(true);all();scrollTo(0,0);toast('예시를 가져왔어요. 칸을 눌러 내 목표로 바꿔 보세요.','되돌리기',()=>go(-1));return true}
 $('ex0').onclick=()=>openEx(0);
 function help(h){for(const b of $('hwb').children){const on=b.dataset.h===h;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('h-'+b.dataset.h).toggleAttribute('data-off',!on)}$('hwd').querySelector('.how').scrollTop=0;if(!$('hwd').open){$('hwd').showModal();$('hb-'+h).focus()}}
