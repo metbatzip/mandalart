@@ -123,7 +123,8 @@ body:not([data-tab=txt]) .vw button{padding:0 11px;font-size:14px}
 .pane>*{padding:26px 24px;background:var(--bg)}
 .pane h3{font-size:18px;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .fld{font-size:15px}.cus p{margin-top:10px}.svl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:12px 0;font-size:15px;line-height:1.5}.svl dt{font-weight:700}.svl dd{margin:0;color:var(--sub)}.cus p.no{color:light-dark(#d22030,#ff8a93);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .fld{font-size:15px}.cus p{margin-top:10px}.more summary{display:flex;align-items:center;gap:10px;min-height:44px;margin:-8px 0;font-size:18px;font-weight:700;letter-spacing:-.025em;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary span{color:var(--sub);font-size:14px;font-weight:500}.more summary::after{content:"";width:9px;height:9px;margin:-4px 4px 0 auto;border:solid var(--sub);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .15s}.more[open] summary::after{rotate:225deg;margin-top:4px}.in2{padding-top:18px}
+.svl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:12px 0;font-size:15px;line-height:1.5}.svl dt{font-weight:700}.svl dd{margin:0;color:var(--sub)}.cus p.no{color:light-dark(#d22030,#ff8a93);font-weight:600}
 .fld{display:grid;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.025em}
 .fld input,.fld select,.in{min-height:50px;width:100%;padding:10px 14px;border:0;border-radius:12px;background:var(--well);font:500 16px/1.4 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em}
 .fld input:focus,.in:focus{outline:2px solid var(--pt)}
@@ -215,7 +216,6 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
     </div>
     <label class="fld">제목<input id="title" data-p="title" maxlength="40" placeholder="예: 2027 나의 만다라트" autocomplete="off"></label>
     <label class="fld">아래 문구<input id="foot" data-p="foot" maxlength="60" placeholder="예: 작은 실천을 매일" autocomplete="off"></label>
-    <div><h3>예시 보기</h3><div class="row" id="exs"></div></div>
     <div><h3>저장 안내</h3>
       <p id="sv" role="status"></p>
       <dl class="svl">
@@ -252,21 +252,23 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
         <label class="rg">위아래 위치<input type="range" id="py" data-p="py" min="0" max="100"><output></output></label>
       </div>
     </div>
-    <div><h3>무늬</h3><div class="seg" data-s="pat"><button data-v="none">없음</button><button data-v="dot">점</button><button data-v="grid">모눈</button><button data-v="stripe">줄무늬</button><button data-v="check">체크</button><button data-v="star">별빛</button><button data-v="conf">색종이</button></div>
+    <div><h3>무늬</h3><div class="seg" data-s="pat"><button data-v="none">없음</button><button data-v="dot">점</button><button data-v="grid">모눈</button><button data-v="star">별빛</button></div>
       <div data-if="pat!none" style="margin-top:10px"><label class="cl"><input type="color" id="patC" data-p="patC">무늬 색</label><label class="rg">진하기<input type="range" id="patA" data-p="patA" min="5" max="100" step="5"><output></output></label></div></div>
     <div><h3>영역별 색</h3>
       <div class="seg" data-s="multi" style="margin-bottom:12px"><button data-v="1">영역마다 다르게</button><button data-v="0">한 가지 색</button></div>
       <div class="row" style="gap:18px;align-items:flex-start"><div class="nine" id="nine"></div>
       <div style="flex:1 1 150px"><label class="cl" data-if="multi=0"><input type="color" id="cSub" data-p="cSub">세부 목표 칸</label><label class="cl"><input type="color" id="cAct" data-p="cAct">할 일 칸</label><label class="sw"><input type="checkbox" id="tint" data-p="tint">할 일 칸에 영역 색 비치기</label></div></div>
-      <label class="rg" data-if="tint=true">비치는 정도<input type="range" id="tn" data-p="tn" min="5" max="80"><output></output></label>
-      <label class="rg">할 일 칸 불투명도<input type="range" id="alpha" data-p="alpha" min="0" max="100" step="5"><output></output></label></div>
-    <div><h3>글자색</h3><label class="sw"><input type="checkbox" id="auto" data-p="auto">칸 색에 맞춰 자동으로</label>
-      <div class="row" data-if="auto=false"><label class="cl"><input type="color" id="tTitle" data-p="tTitle">제목</label><label class="cl"><input type="color" id="tGoal" data-p="tGoal">목표 칸</label><label class="cl"><input type="color" id="tAct" data-p="tAct">할 일 칸</label></div></div>
-    <div><h3>칸 모양</h3><div class="seg" data-s="shape"><button data-v="rect">네모</button><button data-v="round">둥근 네모</button><button data-v="pill">동그라미</button><button data-v="leaf">잎사귀</button><button data-v="cut">모서리 컷</button></div>
+      <label class="rg" id="alphaR">할 일 칸 불투명도<input type="range" id="alpha" data-p="alpha" min="0" max="100" step="5"><output></output></label></div>
+    <div><h3>칸 모양</h3><div class="seg" data-s="shape"><button data-v="rect">네모</button><button data-v="round">둥근 네모</button><button data-v="pill">동그라미</button><button data-v="leaf">잎사귀</button><button data-v="cut">모서리 컷</button></div></div>
+    <details class="more"><summary>세부 조절<span>간격, 선, 글자색</span></summary>
+      <div class="in2">
       <label class="rg">칸 간격<input type="range" id="gap" data-p="gap" min="0" max="25"><output></output></label>
       <label class="rg">영역 간격<input type="range" id="bgap" data-p="bgap" min="0" max="70"><output></output></label>
       <label class="rg">선 굵기<input type="range" id="line" data-p="line" min="0" max="10"><output></output></label>
-      <label class="cl" data-if="line!0"><input type="color" id="cLine" data-p="cLine">선 색</label></div>
+      <label class="cl" data-if="line!0"><input type="color" id="cLine" data-p="cLine">선 색</label>
+      <h3 style="margin-top:22px">글자색</h3><label class="sw"><input type="checkbox" id="auto" data-p="auto">칸 색에 맞춰 자동으로</label>
+      <div class="row" data-if="auto=false"><label class="cl"><input type="color" id="tTitle" data-p="tTitle">제목</label><label class="cl"><input type="color" id="tGoal" data-p="tGoal">목표 칸</label><label class="cl"><input type="color" id="tAct" data-p="tAct">할 일 칸</label></div>
+      </div></details>
   </div>
 
 <style>
@@ -282,7 +284,6 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
     <div><div id="fgs" style="display:grid;gap:20px"></div></div>
     <div><h3>다른 폰트 추가</h3>
       <div class="row" style="margin-bottom:10px"><label class="btn up">폰트 파일 올리기<input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2"></label></div>
-      <form class="add" id="gf"><input class="in" id="gfn" aria-label="구글 폰트 영문 이름" placeholder="구글 폰트 영문 이름" autocomplete="off" autocapitalize="words"><button class="btn">추가</button></form>
       <p class="note" style="margin-top:10px">올린 폰트도 이 브라우저에만 저장돼요. 이미지를 배포하거나 판매할 때는 폰트의 사용 범위를 확인해 주세요.</p></div>
   </div>
 
@@ -316,7 +317,7 @@ ol.co{margin:0 0 12px;padding-left:1.3em}.fo{display:none}@media(pointer:fine){.
       <label class="rg">위 여백<input type="range" id="l-top" data-p="L.top" min="0" max="50"><output></output></label>
       <label class="rg">아래 여백<input type="range" id="l-bot" data-p="L.bot" min="0" max="50"><output></output></label>
       <label class="rg">좌우 여백<input type="range" id="l-side" data-p="L.side" min="0" max="35"><output></output></label>
-      <label class="rg">좌우 위치<input type="range" id="l-x" data-p="L.x" min="0" max="100"><output></output></label>
+      <label class="rg" id="xR">좌우 위치<input type="range" id="l-x" data-p="L.x" min="0" max="100"><output></output></label>
       <label class="rg">칸 높이<input type="range" id="l-ratio" data-p="L.ratio" min="45" max="160"><output></output></label>
       <label class="sw"><input type="checkbox" id="guide" data-p="guide">시계와 아이콘 자리 보기</label>
       <p class="note">시계와 아이콘은 미리보기에만 보이고 저장한 이미지에는 들어가지 않아요.</p>
@@ -833,8 +834,7 @@ $('exg').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset
 $('exx').onclick=$('exn').onclick=()=>$('exd').close();$('exd').addEventListener('click',e=>{if(e.target===$('exd'))$('exd').close()});
 $('exy').onclick=async()=>{if(await loadEx(exi))$('exd').close()};
 async function loadEx(i){if(filled()&&!await ask('지금 쓴 내용을 예시로 바꿀까요?','제목과 모든 칸이 예시 글로 바뀌어요. 지금 내용은 임시저장 목록에 남겨 둘게요.','예시로 바꾸기'))return;const [,t,c,r]=EX[i],dress=!filled()&&worn(TH[0]);guard('예시를 불러오기 전');if(dress){wear(ET[i]);S.demo=true}S.title=t;S.core=c;S.subs=r.map(x=>x[0]);S.acts=r.map(x=>x.slice(1));foc=-1;changed(true);all();scrollTo(0,0);toast('예시를 가져왔어요. 칸을 눌러 내 목표로 바꿔 보세요.','되돌리기',()=>go(-1));return true}
-$('exs').innerHTML=EX.map((e,i)=>`<button class="btn" data-i="${i}">${e[0]}</button>`).join('');
-$('exs').onclick=e=>{const b=e.target.closest('button');if(b)openEx(+b.dataset.i)};$('ex0').onclick=()=>openEx(0);
+$('ex0').onclick=()=>openEx(0);
 function help(h){for(const b of $('hwb').children){const on=b.dataset.h===h;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('h-'+b.dataset.h).toggleAttribute('data-off',!on)}$('hwd').querySelector('.how').scrollTop=0;if(!$('hwd').open){$('hwd').showModal();$('hb-'+h).focus()}}
 $('hw').onclick=()=>help('order');$('hwb').onclick=e=>{const b=e.target.closest('button');if(b)help(b.dataset.h)};
 $('hwb').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const l=[...$('hwb').children],n=l[(l.indexOf(e.target)+d+3)%3];help(n.dataset.h);n.focus()};
@@ -869,6 +869,8 @@ document.addEventListener('pointerdown',e=>{if(pkE&&!e.target.closest('#pk,.cx')
 const lay=()=>S.lay[group(S.size.w,S.size.h)];
 const rd=p=>p.startsWith('L.')?lay()[p.slice(2)]:S[p];
 function sync(){for(const e of $$('[data-p]')){const v=rd(e.dataset.p);if(e.type==='checkbox')e.checked=!!v;else if(e!==document.activeElement||e.type!=='text')e.value=v;const o=e.type==='range'&&e.parentNode.querySelector('output');if(o)o.textContent=v}
+ /* 사진 배경일 때, PC 크기일 때만 쓰는 조절. 값을 바꿔 둔 사람에게는 계속 보인다 */
+ $('alphaR').hidden=S.bgType!=='photo'&&S.alpha===(theme(S.theme)?.alpha??100);$('xR').hidden=group(S.size.w,S.size.h)!=='wide'&&lay().x===50;
  for(const g of $$('[data-s]'))for(const b of g.children)b.setAttribute('aria-pressed',String(S[g.dataset.s])===b.dataset.v);
  for(const e of $$('[data-if]')){const [,k,o,v]=e.dataset.if.match(/(\w+)([=!])(.*)/);e.hidden=(String(S[k])===v)!==(o==='=')}
  for(const b of $$('#ths button'))b.setAttribute('aria-pressed',b.dataset.id===S.theme);
@@ -877,7 +879,7 @@ function sync(){for(const e of $$('[data-p]')){const v=rd(e.dataset.p);if(e.type
 document.addEventListener('input',e=>{const p=e.target.dataset?.p;if(!p)return;const t=e.target,v=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;
  if(p.startsWith('L.'))lay()[p.slice(2)]=v;else S[p]=v;const o=t.parentNode.querySelector('output');if(o)o.textContent=v;
  if(t.type==='checkbox')sync();if(p==='title'||p==='foot')fontsSoon();changed();if(tab!=='txt')return;if(p!=='title'&&p!=='foot')paintEd()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s] button');if(!b)return;const k=b.parentNode.dataset.s;S[k]=k==='multi'?+b.dataset.v:b.dataset.v;if(k==='bgType'&&b.dataset.v==='photo'&&!S.photo)toast('사진 고르기를 눌러 배경 사진을 넣어 주세요.');sync();changed(true)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s] button');if(!b)return;const k=b.parentNode.dataset.s;if(k==='bgType'&&S.bgType==='photo'&&b.dataset.v!=='photo')S.alpha=theme(S.theme)?.alpha??100;S[k]=k==='multi'?+b.dataset.v:b.dataset.v;if(k==='bgType'&&b.dataset.v==='photo'&&!S.photo)toast('사진 고르기를 눌러 배경 사진을 넣어 주세요.');sync();changed(true)});
 $('nine').innerHTML=Array.from({length:9},(_,i)=>`<input type="color" id="n${i}" data-i="${i}" aria-label="${i===4?'큰 목표 칸':POS[i]+' 영역'} 색">`).join('');
 $('nine').oninput=e=>{const i=+e.target.dataset.i;if(i===4)S.cCore=e.target.value;else{const v=e.target.value;if(!+S.multi){S.pal=Array(8).fill(S.cSub);S.multi=1;S.pal[k8(i)]=v;sync()}S.pal[k8(i)]=v}changed()};
 for(const e of $$('input[type=color]'))e.closest('#nine')?hexUI(e,e.getAttribute('aria-label'),true):hexUI(e,e.parentNode.textContent.trim());
@@ -892,7 +894,7 @@ function tidy(old){const plain=!S.stk.length&&JSON.stringify(S.fonts)===OLDF&&(w
 $('ths').onclick=e=>{const b=e.target.closest('button');if(!b)return;wear(theme(b.dataset.id));sync();fontsSoon();changed(true)};
 $('plain').onclick=()=>{wear(TH[0]);sync();fontsSoon();changed(true)};
 const PR=[[JU,GD],[DH,GD],[GB,GD,1],[NM,GD,1],[PX,PX,1],[BH,GD],['Gaegu','Gaegu',1],['Hahmlet','Gowun Dodum',1]];
-$('mix').onclick=()=>{const r=a=>a[Math.floor(Math.random()*a.length)],[g,a,b]=r(PR),q=r([['rect',3,16],['round',5,20],['round',5,20],['pill',3,14],['leaf',5,18]]);wear(r(TH.slice(1).filter(t=>t.id!==S.theme)));if(!S.line)[S.shape,S.gap,S.bgap]=q;if(S.pat==='none'&&Math.random()<.25)Object.assign(S,{pat:r(['dot','conf']),patC:S.cSub,patA:35});for(const k of ['title','goal'])Object.assign(S.fonts[k],{f:g,b:!!b});Object.assign(S.fonts.act,{f:a,b:false});S.own=false;sync();fontsSoon();changed(true)};
+$('mix').onclick=()=>{const r=a=>a[Math.floor(Math.random()*a.length)],[g,a,b]=r(PR),q=r([['rect',3,16],['round',5,20],['round',5,20],['pill',3,14],['leaf',5,18]]);wear(r(TH.slice(1).filter(t=>t.id!==S.theme)));if(!S.line)[S.shape,S.gap,S.bgap]=q;if(S.pat==='none'&&Math.random()<.25)Object.assign(S,{pat:r(['dot','grid']),patC:S.cSub,patA:35});for(const k of ['title','goal'])Object.assign(S.fonts[k],{f:g,b:!!b});Object.assign(S.fonts.act,{f:a,b:false});S.own=false;sync();fontsSoon();changed(true)};
 $('pf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{S.photo=await addImage(f);S.bgType='photo';if(S.alpha>85)S.alpha=85;$('toast').hidden=true;sync();changed(true)}catch{toast('이 사진은 열 수 없어요. JPG나 PNG로 바꿔 다시 골라 주세요.')}};
 
 /* ---------- 폰트 화면 ---------- */
@@ -908,7 +910,6 @@ $('fs').oninput=e=>{for(const r of roles())S.fonts[r].s=+e.target.value;$('fso')
 $('fb').onchange=e=>{for(const r of roles())S.fonts[r].b=e.target.checked;changed(true);fontsSoon()};
 function keep(n,src){FM[n]={n,ko:n,b:1,k:1,src};xf=[{n,src},...xf.filter(f=>f.n!==n)];try{localStorage.setItem(KEY+'.fonts',JSON.stringify(xf))}catch{}fontList();useFont(n);toast(`‘${n}’ 폰트를 추가하고 적용했어요`)}
 $('ff').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const n=f.name.replace(/\.\w+$/,'').replace(/["\\]/g,'').slice(0,60);try{const b=await f.arrayBuffer(),x=await new FontFace(n,b).load();document.fonts.add(x);sheets[n]=Promise.resolve(true);put('font:'+n,b);keep(n,'file')}catch{toast('폰트로 읽을 수 없는 파일이에요. ttf, otf, woff, woff2 파일을 골라 주세요.')}};
-$('gf').onsubmit=async e=>{e.preventDefault();const n=$('gfn').value.trim().replace(/\s+/g,' ');if(!n)return;if(FM[n]){useFont(n);$('gfn').value='';return}FM[n]={n,ko:n,b:0,k:1,src:'x'};if(await wait(sheet(n),9000)){$('gfn').value='';keep(n,'x')}else{delete FM[n];delete sheets[n];toast(`‘${n}’ 폰트를 찾지 못했어요. 구글 폰트에 적힌 영문 이름을 대소문자까지 그대로 써 주세요.`)}};
 
 /* ---------- 스티커 화면 ---------- */
 $('sts').innerHTML=Object.entries(SK).map(([k,v])=>`<button data-k="${k}" aria-label="${v[0]}" title="${v[0]}"><canvas width="120" height="120"></canvas></button>`).join('');
